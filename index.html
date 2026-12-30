@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Угадай мелодию: Советское кино</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>КиноМелодия СССР</h1>
+    <p class="subtitle">Угадайте легендарную песню по минусовке</p>
+
+    <div id="game-screen">
+        <div class="progress-bar">
+            <span id="question-counter">Раунд 1 из 5</span>
+            <span class="score-badge">Очки: <span id="score">0</span></span>
+        </div>
+
+        <div class="player-section">
+            <div class="vinyl" id="vinyl-disc"></div>
+            <audio id="audio-player"></audio>
+            <div class="audio-controls">
+                <button class="btn" id="play-btn" onclick="toggleAudio()">▶ Слушать</button>
+                <button class="btn btn-outline" id="hint-btn" onclick="showHint()">💡 Подсказка</button>
+            </div>
+        </div>
+
+        <div class="hint-box" id="hint-box"></div>
+
+        <div class="options-grid" id="options-container"></div>
+
+        <div class="answer-reveal" id="answer-reveal">
+            <h3 id="result-status"></h3>
+            <img id="movie-poster" class="movie-poster" src="" alt="Обложка фильма">
+            <div class="movie-title" id="movie-title"></div>
+            <p class="song-fact" id="song-fact"></p>
+            <button class="btn" onclick="nextQuestion()">Следующий раунд ➔</button>
+        </div>
+    </div>
+
+    <div id="end-screen" class="end-screen">
+        <h2>Игра окончена!</h2>
+        <p class="end-subtitle">Ваш итоговый результат:</p>
+        <div class="final-score" id="final-score">0 / 5</div>
+        <p id="final-message" class="final-message"></p>
+        <button class="btn" onclick="restartGame()">🔄 Сыграть ещё раз</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
